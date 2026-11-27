@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
   <script defer src="{{ url_for('static', filename='visual.js') }}"></script>
   <script defer src="{{ url_for('static', filename='desk.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='recognition.js') }}"></script>
 </head>
 <body class="depots" data-endpoint="{{ display.endpoint }}">
 <a class="skip" href="#main">跳到当班处置</a>
@@ -64,6 +65,23 @@
   <div id="detail-content" class="table-scroll"></div>
 </section>
       </div>
+      <section class="panel recognition" aria-labelledby="recognition-title" style="margin-top:16px">
+        <div class="panel-head">
+          <h2 id="recognition-title">夜测回放 · 换仪互认凭证</h2>
+          <span class="measure-unit">双仪同期同路段换算 · 路段防泄漏</span>
+        </div>
+        <div class="filters" style="flex-wrap:wrap;gap:8px">
+          <button type="button" class="ghost" id="ir-load-sample">载入双仪样例并签发</button>
+          <button type="button" class="ghost" id="ir-rerun" hidden>同批重跑（不新增凭证）</button>
+          <label for="ir-query">凭证号查互认范围与派工结果</label>
+          <input type="search" id="ir-query" placeholder="输入 credential_id / stamp">
+          <button type="button" id="ir-fetch">查询凭证</button>
+          <span id="ir-status" role="status"></span>
+        </div>
+        <div id="ir-detail" class="table-scroll" aria-live="polite">
+          <p class="empty">用同期同路段双仪实测学习反光换算；拟合与校准路段分离，缺本类路面校准证据不互认。</p>
+        </div>
+      </section>
     </main>
     <footer class="statusbar" aria-label="运行状态">
       <span id="status" role="status">正在载入</span><button id="retry" type="button" hidden>重试</button>

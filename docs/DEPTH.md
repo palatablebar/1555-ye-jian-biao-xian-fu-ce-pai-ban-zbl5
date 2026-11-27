@@ -16,6 +16,7 @@ AI/ML · 传统ML · 中型
 | M6 | 季节分组 | 差异定位和外推审查 | `src/linebeads/seasonal_mix/service.py` | `tests/test_seasonal_mix.py` |
 | M7 | 复测工位 | 硬规则与额度分配 | `src/linebeads/retrocheck_slots/service.py` | `tests/test_retrocheck_slots.py` |
 | M8 | 标线留证 | 单据及额度证据 | `src/linebeads/marking_evidence/service.py` | `tests/test_marking_evidence.py` |
+| M9 | 换仪互认凭证 | 双仪换算、防泄漏、分类校准、误差敏感派工、幂等凭证 | `src/linebeads/instrument_recognition/service.py` | `tests/test_instrument_recognition.py` |
 
 ## 深度登记
 
@@ -30,3 +31,8 @@ AI/ML · 传统ML · 中型
 | TRAP-44 | 校准样本不足 | 分派前转人工判读并保留原因 | `src/linebeads/night_accuracy/service.py` | `tests/test_night_accuracy.py::test_empty_calibration_requires_review` |
 | TRAP-53 | 单条推断与混批 | 复用冻结参数，各条估计完全一致 | `src/linebeads/bead_kernel/service.py` | `tests/test_bead_kernel.py::test_input_batch_invariance` |
 | TRAP-54 | 特征版本与模型不配对 | 拒绝继续推断并要求重拟合 | `src/linebeads/bead_kernel/service.py` | `tests/test_bead_kernel.py::test_mismatched_model_input_version_fails` |
+| IR-01 | 拟合与校准共用路段 | 判样本泄漏并拒绝，整路段切分 | `src/linebeads/instrument_recognition/conversion.py` | `tests/test_instrument_recognition.py::test_fit_and_calibration_sections_must_not_overlap` |
+| IR-02 | 缺本类路面校准证据 | 该类不互认，相关单转人工 | `src/linebeads/instrument_recognition/service.py` | `tests/test_instrument_recognition.py::test_missing_pavement_class_calibration_is_not_recognized` |
+| IR-03 | 换算误差改变谁出车 | 自身出车结论翻转的单转人工，其余重排 | `src/linebeads/instrument_recognition/scheduling.py` | `tests/test_instrument_recognition.py::test_conversion_error_border_order_goes_manual_and_rest_repacks` |
+| IR-04 | 双仪任一份实测湿滑 | 整批停派，无已分派单 | 同上 | `tests/test_instrument_recognition.py::test_either_dual_instrument_wet_reading_halts_all_dispatch` |
+| IR-05 | 同批重跑 | 凭证号不变、created=false、登记簿不新增 | `src/linebeads/instrument_recognition/credential.py` | `tests/test_instrument_recognition.py::test_same_batch_rerun_does_not_create_new_credential` |

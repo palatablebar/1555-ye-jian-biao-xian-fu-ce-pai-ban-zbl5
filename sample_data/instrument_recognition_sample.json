@@ -1,0 +1,470 @@
+{
+  "schema": "linebeads.instrument-recognition/v1",
+  "as_of": 96,
+  "capacity": 4,
+  "strategy": "focus",
+  "batch_ref": "NIGHT-REPLAY-20261127",
+  "pairs": [
+    {
+      "key": "IRF-001",
+      "section": "AF1",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 186.4,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 180,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-002",
+      "section": "AF1",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 229.6,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 220,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-003",
+      "section": "AF1",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 272.8,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 260,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-004",
+      "section": "AF1",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 316.0,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 300,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-005",
+      "section": "AF2",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 186.4,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 180,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-006",
+      "section": "AF2",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 229.6,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 220,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-007",
+      "section": "AF2",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 272.8,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 260,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-008",
+      "section": "AF2",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 316.0,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 300,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-009",
+      "section": "AF3",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 186.4,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 180,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-010",
+      "section": "AF3",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 229.6,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 220,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-011",
+      "section": "AF3",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 272.8,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 260,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRF-012",
+      "section": "AF3",
+      "surface_class": "SMA沥青",
+      "role": "fit",
+      "old": {
+        "retro_cd": 316.0,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 300,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRC-001",
+      "section": "AC1",
+      "surface_class": "SMA沥青",
+      "role": "calibration",
+      "old": {
+        "retro_cd": 199.2,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 190,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRC-002",
+      "section": "AC1",
+      "surface_class": "SMA沥青",
+      "role": "calibration",
+      "old": {
+        "retro_cd": 259.5,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 250,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRC-003",
+      "section": "AC2",
+      "surface_class": "SMA沥青",
+      "role": "calibration",
+      "old": {
+        "retro_cd": 220.3,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 210,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "IRC-004",
+      "section": "AC2",
+      "surface_class": "SMA沥青",
+      "role": "calibration",
+      "old": {
+        "retro_cd": 293.4,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 280,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "ICC-001",
+      "section": "CC1",
+      "surface_class": "水泥混凝土",
+      "role": "calibration",
+      "old": {
+        "retro_cd": 208.0,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 200,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    },
+    {
+      "key": "ICC-002",
+      "section": "CC1",
+      "surface_class": "水泥混凝土",
+      "role": "calibration",
+      "old": {
+        "retro_cd": 259.5,
+        "wet_pct": 20,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      },
+      "new": {
+        "retro_cd": 250,
+        "wet_pct": 24,
+        "age_days": 150,
+        "traffic_k": 30,
+        "beads_g": 300,
+        "surface_c": 20
+      }
+    }
+  ],
+  "orders": [
+    {
+      "key": "WO-3101",
+      "cohort": "北联络线",
+      "section": "K15+200",
+      "surface_class": "SMA沥青",
+      "score": 44,
+      "error": 1.2,
+      "cost": 1
+    },
+    {
+      "key": "WO-3102",
+      "cohort": "北联络线",
+      "section": "K15+600",
+      "surface_class": "SMA沥青",
+      "score": 38,
+      "error": 6.5,
+      "cost": 1
+    },
+    {
+      "key": "WO-3103",
+      "cohort": "沿江支线",
+      "section": "K8+050",
+      "surface_class": "SMA沥青",
+      "score": 36,
+      "error": 1.0,
+      "cost": 2
+    },
+    {
+      "key": "WO-3104",
+      "cohort": "沿江支线",
+      "section": "K8+900",
+      "surface_class": "SMA沥青",
+      "score": 33,
+      "error": 0.8,
+      "cost": 1
+    },
+    {
+      "key": "WO-3105",
+      "cohort": "环城内线",
+      "section": "K3+400",
+      "surface_class": "水泥混凝土",
+      "score": 30,
+      "error": 1.1,
+      "cost": 1
+    },
+    {
+      "key": "WO-3106",
+      "cohort": "环城内线",
+      "section": "K3+900",
+      "surface_class": "OGFC透水",
+      "score": 41,
+      "error": 0.5,
+      "cost": 1
+    },
+    {
+      "key": "WO-3107",
+      "cohort": "临时接管区",
+      "section": "K0+200",
+      "surface_class": "SMA沥青",
+      "score": 24,
+      "error": 0.6,
+      "cost": 1
+    }
+  ]
+}

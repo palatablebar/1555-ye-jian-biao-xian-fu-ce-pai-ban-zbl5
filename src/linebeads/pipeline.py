@@ -81,7 +81,7 @@ def replay_metrics(report):
     return result
 
 
-def execute(documents, capacity=12, mode='balanced', *, as_of=96):
+def execute(documents, capacity=12, mode='balanced', *, as_of=96, recognition=None):
     if type(as_of) is not int or not 91 <= as_of <= 3650:
         raise ValueError('请输入 91 至 3650 之间的整数工日')
     if type(documents) not in (list,tuple):
@@ -162,9 +162,37 @@ def execute(documents, capacity=12, mode='balanced', *, as_of=96):
  'traffic_k': ('日车辆', '千辆'),
  'beads_g': ('玻璃珠投放量', 'g/m²'),
  'surface_c': ('路表温度', '℃')}, 'metrics': overview, 'performance': replay_metrics(performance), 'rows': row_list, 'series': points}
+    if recognition is not None:
+        from .instrument_recognition import issue_recognition
+        if isinstance(recognition, dict):
+            recognition.setdefault('capacity', capacity)
+            recognition.setdefault('strategy', mode)
+        credential = issue_recognition(recognition)
+        credential_body = credential.to_dict()
+        overview_report['recognition'] = credential_body
+        overview_report['credential'] = credential_body
+        # “在夜测回放签发”：把凭证编号、互认范围与派工结果挂到 M5 环节。
+        details[4]['recognition_credential'] = {
+            'credential_id': credential_body['credential_id'],
+            'created': credential_body['created'],
+            'recognized_classes': credential_body['scope']['recognized_classes'],
+            'unrecognized_classes': credential_body['scope']['unrecognized_classes'],
+            'fit_sections': credential_body['scope']['fit_sections'],
+            'calibration_sections': credential_body['scope']['calibration_sections'],
+            'halted': credential_body['dispatch']['halted'],
+            'admitted': credential_body['dispatch']['admitted'],
+            'manual': credential_body['dispatch']['manual'],
+            'affected': credential_body['dispatch']['affected'],
+        }
     return overview_report
 
 
 def preview(capacity=12, mode='balanced'):
     fixture = open_fixture()
-    return execute(fixture['records'], capacity, mode, as_of=fixture['as_of'])
+    recognition = None
+    if isinstance(fixture.get('recognition'), dict):
+        recognition = fixture['recognition']
+    elif any(key in fixture for key in ('pairs', 'dual_readings', 'fit_pairs', 'calibration_pairs')):
+        recognition = fixture
+    return execute(fixture['records'], capacity, mode,
+                   as_of=fixture['as_of'], recognition=recognition)

@@ -155,3 +155,14 @@ tr:hover td { background: var(--wash); }
   .depots .presentation { background: #d7e3eb; border: 2px solid #9aabba; }
   .depots .depot { background: #eef4f8; }
 }
+
+/* 换仪互认凭证面板 */
+.recognition .ir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin:12px 0}
+.recognition .ir-kv{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--accent,#3b6ea5);padding-left:8px}
+.recognition .ir-kv strong{font-size:.82rem;opacity:.75;font-weight:600}
+.recognition .ir-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.recognition .ir-head h3{margin:0;font-size:1rem;word-break:break-all}
+.recognition .ir-halt{background:#fdecec;border:1px solid #d9534f;color:#8a1f1a;padding:8px 10px;border-radius:6px;font-weight:600}
+.recognition .ir-list h4{margin:10px 0 2px;font-size:.9rem}
+.recognition table{margin-top:12px;width:100%;border-collapse:collapse;font-size:.88rem}
+.recognition th,.recognition td{border-bottom:1px solid rgba(0,0,0,.08);padding:6px 8px;text-align:left}

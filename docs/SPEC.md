@@ -63,3 +63,19 @@
 ### 标线干面对照单
 
 同路段、近龄期且留有完整实测值的干面点可以做对照。潮湿测点先保留读数，低反光、少投珠和车流高的复测安排分别记录。 在派发环节展开现场安排，或从关联单据回查实际读数。
+
+## 换仪互认凭证（夜测回放）
+
+新夜测仪读数要替旧仪派工时，先凭**同期、同路段**的双仪实测学习反光换算 `旧仪反光 ≈ slope × 新仪反光 + intercept`（最小二乘仿射），训练与推理共用 `reflection_factors.derive` 的同一组五项特征并冻结特征版本，版本不配对拒绝推断。
+
+| 规则 | 口径 | 不满足时 |
+|---|---|---|
+| 路段防泄漏 | 拟合路段与校准路段必须不相交；自动切分按整路段分配 | 共用路段直接拒绝签发（`SectionLeakageError`，提示“路段/泄漏”） |
+| 本类路面校准证据 | 校准残差带按 `surface_class`/`pavement_class` 归集，至少一条独立路段证据 | 该类路面不列入互认范围，相关单转 `人工判读`（`NO_PAVEMENT_CALIBRATION`） |
+| 换算误差敏感 | 用本类最大绝对残差作误差带；仅当某单风险分在误差上下界内会改变“它自己能否出车”时 | 该单转 `人工判读`（`CONVERSION_SENSITIVE`），撤出后其余单按风险顺序重排、尽量派满工位 |
+| 湿滑停派 | 双仪任一份实测满足 `wet_pct >= 75 and retro_cd <= 140`（`WET_LOW_LIGHT`） | 整批停派：无 `已分派`，已用工位 0、结余=额度 |
+| 同批幂等 | 凭证号=整批归一化内容+策略哈希，换序不变 | 同批重跑返回同号、`created=false`，登记簿不新增 |
+
+凭证（`linebeads.instrument_recognition`）可用凭证号回查 `scope`（互认路面类别、拟合/校准路段、各类误差证据）与 `dispatch`（已分派/转人工/候补、额度结余、逐单状态原因）。HTTP：`POST /api/linebeads/credentials` 签发/重放，`GET /api/linebeads/credentials/<stamp>` 回查，`GET /api/linebeads/credentials` 列册；`POST /api/linebeads/run` 附带 `pairs`/`dual_readings`（或 `recognition` 对象）时在响应与“夜测回放”环节同时给出凭证。样例：`sample_data/instrument_recognition_sample.json`。
+
+双仪读数支持三种给法：每份 `{old:{...}, new:{...}}` 嵌套、`retro_cd_old/retro_cd_new` 前后缀平字段，或每台仪器一条、用 `instrument=old/new` 标记后按 `(section, period/day)` 自动配对。派工单可直接给 `score/estimate` 与 `error`（或 `lower/upper`）；不给风险分时用既有 `dispatch_pressure` 由六项量测折算。

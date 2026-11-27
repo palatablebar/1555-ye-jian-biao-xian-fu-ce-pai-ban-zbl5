@@ -16,3 +16,21 @@ docker compose exec -T app python -m linebeads.entry evaluate --input sample_dat
 ```
 
 在网页筛选单号、作业区或原因，点击结果中的单号查看完整字段与处置证据。下载 JSON 可检视结果、对照原始资料摘要和模型特征版本。
+
+## 换仪互认凭证
+
+夜测回放环节可签发换仪互认凭证，核对新仪读数能否替旧仪派工：
+
+| 路由或命令 | 用途 |
+|---|---|
+| `POST /api/linebeads/credentials` | 提交 `pairs`（同期同路段双仪实测）与 `orders`，签发或重放凭证 |
+| `GET /api/linebeads/credentials/<stamp>` | 按凭证号查互认范围与实际派工结果 |
+| `GET /api/linebeads/credentials` | 列出现有凭证（同批重跑不新增） |
+| `GET /api/linebeads/recognition-sample` | 双仪样例批次 |
+
+```sh
+docker compose exec -T app python -m linebeads.entry evaluate \
+  --input sample_data/instrument_recognition_sample.json
+```
+
+拟合与校准路段必须分离；缺本类路面校准证据则该类不互认。换算误差会改变谁出车时，受影响单转 `人工判读`，其余单重排；双仪任一份实测触发 `WET_LOW_LIGHT` 即整批停派。
